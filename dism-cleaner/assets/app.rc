@@ -1,0 +1,34 @@
+// Program icon and version info, compiled by rc.exe in build.rs.
+//
+// Paths are relative to this file; keep everything ASCII here so the resource
+// compiler never depends on the console code page.
+
+1 ICON "appicon.ico"
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Dism+++ - cleaning and maintenance of Windows"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "InternalName", "dism-cleaner"
+            VALUE "OriginalFilename", "dism-cleaner.exe"
+            VALUE "ProductName", "Dism+++"
+            VALUE "ProductVersion", "1.0.0.0"
+            VALUE "Comments", "Cleanup rules from Chuyu-Team/Dism-Multi-language (MIT)"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

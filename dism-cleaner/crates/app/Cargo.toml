@@ -1,0 +1,29 @@
+[package]
+name = "dism_app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "dism_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dism-cleaner"
+path = "src/main.rs"
+
+[[bin]]
+name = "dism-scan"
+path = "src/bin/dism-scan.rs"
+
+
+[[bin]]
+name = "dism-installer"
+path = "src/bin/dism-installer.rs"
+
+[dependencies]
+dism_rules = { path = "../rules" }
+eframe = "0.31"
+# Native window handle, so pointer input can be resolved against the real screen
+# position instead of a possibly stale backend offset.
+raw-window-handle = "0.6"
