@@ -1,0 +1,44 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    name: Windows 10/11 x64 - tests and release build
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: dism-cleaner
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo registry and target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            dism-cleaner/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('dism-cleaner/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: Unit tests
+        run: cargo test --release --workspace
+
+      - name: Release build
+        run: cargo build --release --workspace
+
+      - name: Smoke check the binaries
+        shell: pwsh
+        run: |
+          .\target\release\dism-scan.exe --list-tweaks | Select-Object -First 3
+          .\target\release\dism-installer.exe status

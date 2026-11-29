@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["crates/rules", "crates/app"]
+
+[workspace.package]
+version = "1.1.0"
+edition = "2021"
+license = "MIT"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"
