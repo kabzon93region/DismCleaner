@@ -1,0 +1,3 @@
+# Batch files are executed by cmd.exe, whose label parser needs CRLF.
+# Git stores them with LF, so every checkout gets working CRLF.
+*.cmd text eol=crlf
